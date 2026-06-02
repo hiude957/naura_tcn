@@ -51,6 +51,7 @@ YYYYMMDD_HHMMSS_short-name
 - 样本量、窗口数量、有效 target 数量
 - 训练/验证/测试切分
 - target、mask、loss 和 metrics 定义
+- 连续自回归评估设置，包括 `warmup_steps`、segment 数量、evaluated points 和点级正确率
 - 训练结果、验证结果和异常现象
 - 产物路径和下一步
 

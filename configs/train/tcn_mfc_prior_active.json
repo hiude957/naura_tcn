@@ -1,0 +1,140 @@
+{
+  "cache_root": "cache/110ms_grid/v1",
+  "data": {
+    "apc_batch_fraction": 0.75,
+    "apc_stride": 1,
+    "batches_per_loaded_segment": 64,
+    "livedata_stride": 64,
+    "lru_cache_size": 4,
+    "sampling_mode": "sequential",
+    "source_weights": {
+      "1": 0.1,
+      "2": 1.0
+    },
+    "window_steps": 128
+  },
+  "device": "cuda",
+  "exclude_sensor_ids": [
+    19,
+    20,
+    21
+  ],
+  "log_root": "logs",
+  "loss": {
+    "active_balanced_mfc": {
+      "active_threshold": 0.005,
+      "active_weight": 0.7,
+      "enabled": true,
+      "inactive_weight": 0.3,
+      "underprediction_weight": 0.25
+    },
+    "binary_sensor_ids": [],
+    "exclude_sensor_ids": [
+      19,
+      20,
+      21
+    ],
+    "infer_binary_sensors": true,
+    "mfc_sensor_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "mfc_weight": 2.0,
+    "pair_consistency_weight": 0.05,
+    "sparse_nonzero_threshold": 0.05,
+    "sparse_weight": 2.0,
+    "use_best_checkpoint": true,
+    "use_sparse_channel_weights": true
+  },
+  "mfc_action_prior": {
+    "clamp_max": 1.25,
+    "clamp_min": 0.0,
+    "enabled": true,
+    "map_path": "configs/model/mfc_action_sensor_map.json",
+    "residual_scale": 0.35
+  },
+  "model": {
+    "channels": 96,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "dropout": 0.1,
+    "kernel_size": 3,
+    "target_dim": 148
+  },
+  "output_root": "runs",
+  "rollout_eval": {
+    "enabled": true,
+    "exclude_sensor_ids": [
+      19,
+      20,
+      21
+    ],
+    "max_segments": 1,
+    "max_steps_per_segment": 30000,
+    "mfc_idle_offset_correct": {
+      "action_threshold": 0.005,
+      "enabled": true,
+      "pred_threshold": 0.005,
+      "true_max": 0.01
+    },
+    "split": "val",
+    "use_best_checkpoint": true
+  },
+  "run_id": "20260602_tcn_mfc_prior_active_v1",
+  "seed": 20260602,
+  "train": {
+    "amp": true,
+    "batch_size": 1024,
+    "checkpoint_every": 250,
+    "early_stopping_min_delta": 0.0003,
+    "early_stopping_patience": 5,
+    "grad_clip_norm": 1.0,
+    "learning_rate": 0.001,
+    "log_every": 10,
+    "max_steps": 2000,
+    "validate_every": 250,
+    "validation_batch_size": 1024,
+    "validation_batches": 4,
+    "weight_decay": 0.0001
+  }
+}

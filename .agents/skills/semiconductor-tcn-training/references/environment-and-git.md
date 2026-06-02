@@ -20,8 +20,17 @@
 - 使用 `uv sync` 同步环境。
 - 使用 `uv add <package>` 增加依赖。
 - 使用 `uv run ...` 执行 Python 脚本和训练命令。
+- 如果当前任务需要的 Python 依赖缺失，可以自行使用 `uv add <package>` 安装，不需要额外询问用户。
 - 不把 `requirements.txt` 作为主依赖来源，除非用户明确要求兼容导出。
 - `pyproject.toml` 和 `uv.lock` 应作为可复现环境的主要文件。
+
+缺少依赖处理：
+
+- 优先安装为项目依赖，让 `pyproject.toml` 和 `uv.lock` 记录环境变化。
+- 安装、同步和运行命令必须继续使用统一的 `UV_CACHE_DIR` 和 `TMPDIR`。
+- 如果 sandbox 或网络权限要求审批，按工具规则申请提权执行。
+- 只为当前任务安装必要依赖；不要因为便利安装无关工具包。
+- 安装依赖仍不得修改任何 `uv` 下载源、镜像、index 或 registry/source 配置。
 
 下载源硬规则：
 
