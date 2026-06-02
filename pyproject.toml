@@ -1,9 +1,11 @@
 [project]
 name = "naura-tcn"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11,<3.12"
 dependencies = [
   "numpy>=1.26",
+  "torch==2.4.1",
+  "tqdm>=4.66",
 ]
 
 [tool.pytest.ini_options]

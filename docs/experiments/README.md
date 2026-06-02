@@ -17,6 +17,7 @@ YYYYMMDD_HHMMSS_short-name
 | run_id | 日期 | 类型 | 数据范围 | 切分 | 模型/流程 | 关键参数 | 关键指标 | 结论 | 记录 |
 |---|---|---|---|---|---|---|---|---|---|
 | `20260602_110ms_cache_v1` | 2026-06-02 | cache build | 20260318-20260427 train; 20260508-20260511 val | livedata gap >10s segments | 110ms mixed APC/livedata/action cache | APC tol 80ms; reset 20260508 | 40 segments; 10,187,299 steps | built | [record](20260602_110ms_cache_v1.md) |
+| `20260602_torch_env_setup` | 2026-06-02 | environment smoke test | n/a | n/a | Python 3.11 + torch CUDA | torch 2.4.1+cu121 | CUDA matmul ok | ready | [record](20260602_torch_env_setup.md) |
 
 ## 记录规则
 
