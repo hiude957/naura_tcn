@@ -1,0 +1,20 @@
+{
+  "dataset_root": "dataset",
+  "output_root": "cache/110ms_grid/v1",
+  "sensor_type_xlsx": "gas_header.xlsx",
+  "action_default_xlsx": "action_default_0530.xlsx",
+  "grid_ms": 110,
+  "livedata_gap_seconds": 10,
+  "apc_nearest_tolerance_ms": 80,
+  "action_state_reset_at": "20260508",
+  "splits": {
+    "train": {
+      "start": "20260318",
+      "end": "20260428"
+    },
+    "val": {
+      "start": "20260508",
+      "end": "20260512"
+    }
+  }
+}
